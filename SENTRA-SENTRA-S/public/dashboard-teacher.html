@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard — SENTRA</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <img src="Global Solutions INC..jpg" alt="Global Solutions INC." />
+        <div class="dash-brand-text">
+          <span class="dash-brand-name">Global Solutions INC.</span>
+          <span class="dash-brand-tag">SENTRA</span>
+        </div>
+      </div>
+      <nav class="dash-nav" id="dashNav">
+        <!-- Built dynamically by initDashboard() -->
+      </nav>
+      <div class="dash-sidebar-footer">
+        <a href="login.html" class="dash-logout" id="logoutBtn">
+          <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+      </div>
+    </aside>
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button class="dash-menu-toggle" id="menuToggle" type="button">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="dash-page-title" id="pageTitle">
+          Overview <small>Teacher Dashboard</small>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="dash-bell" id="notifBell" title="Notifications" type="button">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge u-hidden" id="notifBadge"></span>
+          </button>
+        </div>
+        <div class="dash-user">
+          <div class="dash-user-info">
+            <span class="dash-user-name">Teacher</span>
+            <span class="dash-user-role">Teacher</span>
+          </div>
+          <div class="dash-avatar">TC</div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+
+        <!-- OVERVIEW -->
+        <section class="section-panel active" id="overview">
+          <div class="dash-welcome">
+            <h2>Teacher Dashboard</h2>
+            <p>Record attendance, submit incident reports, and manage student referrals for your classes.</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-card-ico maroon"><i class="fas fa-chalkboard"></i></div>
+              <div class="stat-card-body"><small>My Classes</small><strong id="statClasses">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico red"><i class="fas fa-file-circle-exclamation"></i></div>
+              <div class="stat-card-body"><small>My Incidents</small><strong id="statIncidents">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico orange"><i class="fas fa-hand-holding-heart"></i></div>
+              <div class="stat-card-body"><small>My Referrals</small><strong id="statReferrals">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico green"><i class="fas fa-calendar-check"></i></div>
+              <div class="stat-card-body"><small>Attendance Today</small><strong id="statAttendance">—</strong></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-circle-info"></i> Dashboard Status</div>
+            </div>
+            <p class="dash-muted-intro">
+              Sections for Attendance Entry, Incident Reporting, and Support Referrals will be
+              enabled in upcoming tasks. Use the sidebar to navigate.
+            </p>
+          </div>
+        </section>
+
+        <!-- SUBMIT INCIDENT -->
+        <section class="section-panel" id="submit-incident">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-file-circle-plus"></i> Submit Incident Report</div>
+            </div>
+            <p class="dash-muted-intro">Report a safety incident. All fields marked with <span class="req-mark">*</span> are required.</p>
+            <p id="incidentFormSuccess" class="settings-success-msg u-hidden"></p>
+            <p id="incidentFormError"   class="error-msg"></p>
+            <form id="incidentSubmitForm" autocomplete="off">
+              <div class="field-row">
+                <div class="field">
+                  <label>Category <span class="req-mark">*</span></label>
+                  <select id="incidentFormCategory" class="filter-select u-w-full" required>
+                    <option value="">Loading…</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Date of Incident <span class="req-mark">*</span></label>
+                  <input id="incidentFormDate" type="date" class="search-input u-w-full" required />
+                </div>
+                <div class="field">
+                  <label>Time of Incident <span class="req-mark">*</span></label>
+                  <input id="incidentFormTime" type="time" class="search-input u-w-full" required />
+                </div>
+              </div>
+              <div class="field">
+                <label>Location Type <span class="req-mark">*</span></label>
+                <select id="incidentFormLocType" class="filter-select u-w-full">
+                  <option value="On Campus">On Campus</option>
+                  <option value="Off Campus">Off Campus (linked to school)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Location Description <span class="req-mark">*</span></label>
+                <input id="incidentFormLocation" type="text" class="search-input u-w-full" maxlength="255" placeholder="e.g. Corridor near Room 203" required />
+              </div>
+              <!-- Floor plan picker — optional, sets Location Description automatically -->
+              <div class="field">
+                <label>Pick on Floor Plan <span class="field-hint">(optional — click a room to set location)</span></label>
+                <div id="incidentFloorPickerWrap" class="u-hidden"></div>
+              </div>
+              <div class="field" id="incidentFormLocFieldWrap">
+                <label>Campus Location <span class="field-hint">(optional)</span></label>
+                <select id="incidentFormCampusLoc" class="filter-select u-w-full">
+                  <option value="">— Select location (optional) —</option>
+                </select>
+              </div>
+              <div id="incidentFormOffCampusWrap" class="u-hidden">
+                <div class="field">
+                  <label>Off-Campus Location <span class="req-mark">*</span></label>
+                  <p class="field-hint off-campus-map-hint">
+                    <i class="fas fa-map-location-dot"></i>
+                    The <strong class="oc-red-text">red line</strong> marks the school's response area around <strong>St. Cecilia's College – Cebu</strong>: responders cover incidents inside it or near it. Click the map to mark where it happened and the address below fills in by itself.
+                    <a href="https://maps.app.goo.gl/scc-cebu" target="_blank" rel="noopener noreferrer" id="openGmapsLink" class="off-campus-gmaps-link">
+                      <i class="fas fa-arrow-up-right-from-square"></i> Open in Google Maps
+                    </a>
+                  </p>
+                  <div class="off-campus-map-wrap">
+                    <div id="offCampusMap" class="off-campus-map" role="region" aria-label="Map of the school's response area. Click to mark where the incident happened."></div>
+                  </div>
+                  <div class="oc-pin-row">
+                    <p id="offCampusPinStatus" class="oc-pin-status" aria-live="polite"></p>
+                    <button type="button" id="offCampusPinClear" class="btn-soft btn-sm u-hidden"><i class="fas fa-xmark"></i> Remove pin</button>
+                  </div>
+                  <input id="incidentFormPlaceText" type="text" class="search-input u-w-full" maxlength="255"
+                    placeholder="Drop a pin on the map, or type e.g. Caballero St, near the BSBA building" />
+                  <small id="incidentFormPlaceHint" class="field-hint oc-place-hint" aria-live="polite">Drop a pin on the map and the address fills in by itself, or type the address or landmark near St. Cecilia's College.</small>
+                </div>
+                <div class="field">
+                  <label>Connection to School <span class="field-hint">(optional)</span></label>
+                  <textarea id="incidentFormSchoolConn" class="modal-textarea" rows="2" maxlength="1000" placeholder="Describe how this incident is connected to the school…"></textarea>
+                </div>
+              </div>
+              <p class="dispatch-safety-notice"><i class="fas fa-triangle-exclamation"></i> This system supports school-level coordination only and does not replace calling emergency services.</p>
+              <div class="field">
+                <label>Description <span class="req-mark">*</span></label>
+                <textarea id="incidentFormDescription" class="modal-textarea" rows="4" placeholder="Describe the incident in detail…" required></textarea>
+              </div>
+              <!-- Involved Parties -->
+              <div class="field" id="incidentFormPartySection">
+                <label>Involved Parties <span class="field-hint">(optional)</span></label>
+                <div id="incidentFormStudentLookupWrap">
+                  <div class="inc-party-row">
+                    <input id="incidentPartyStudentNum" type="text" class="search-input u-flex-1" placeholder="Student number lookup…" />
+                    <button type="button" class="btn-soft btn-sm" id="incidentPartyLookupBtn"><i class="fas fa-search"></i> Find</button>
+                  </div>
+                  <div class="inc-party-row">
+                    <input id="incidentPartyFreeText" type="text" class="search-input u-flex-1" placeholder="Free-text party (e.g. Unknown visitor)…" maxlength="100" />
+                    <button type="button" class="btn-soft btn-sm" id="incidentPartyAddFreeBtn"><i class="fas fa-plus"></i> Add</button>
+                  </div>
+                  <p id="incidentPartyError" class="error-msg"></p>
+                </div>
+                <div id="incidentPartyList"></div>
+              </div>
+              <!-- File Upload Zone -->
+              <div class="field" id="incidentFileField">
+                <label>Attachments <span class="field-hint">(optional, max 3 files, 5&nbsp;MB each)</span></label>
+                <div class="file-dropzone" id="incidentFileDropzone">
+                  <i class="fas fa-cloud-arrow-up"></i>
+                  <span>Click to upload or drag &amp; drop</span>
+                  <small>JPG, PNG, PDF — max 5 MB per file, up to 3 files</small>
+                </div>
+                <input type="file" id="incidentFileInput" class="u-hidden" accept=".jpg,.jpeg,.png,.pdf" multiple />
+                <p id="incidentFileError" class="error-msg" role="alert"></p>
+                <div id="incidentFilePreview"></div>
+              </div>
+              <div class="modal-footer footer-flush">
+                <button type="submit" class="btn-maroon btn-sm" id="incidentFormSubmitBtn">
+                  <i class="fas fa-paper-plane"></i> Submit Report
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- MY INCIDENTS -->
+        <section class="section-panel" id="my-incidents">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-file-circle-exclamation"></i> My Incidents</div>
+              <div class="panel-card-actions">
+                <select id="incidentFilterStatusNew" class="filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="For Follow-Up">For Follow-Up</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+                <select id="incidentFilterCategory" class="filter-select">
+                  <option value="">All Categories</option>
+                </select>
+                <input type="date" id="incidentFilterFrom" class="filter-select" title="From date" />
+                <input type="date" id="incidentFilterTo"   class="filter-select" title="To date" />
+              </div>
+            </div>
+            <p class="dash-muted-intro">Incidents you reported or are assigned to respond to.</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Incident</th><th>Reporter</th><th>Date</th><th>Severity</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="incidentListBody">
+                  <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-meta" id="incidentListMeta"></div>
+          </div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="section-panel" id="attendance">
+          <div id="attendanceRoot" class="attendance-root"></div>
+          <div id="attendanceSummaryRoot" class="attendance-root"></div>
+        </section>
+
+        <!-- SUPPORT REFERRALS -->
+        <section class="section-panel" id="referrals">
+          <div id="referralsRoot" class="referrals-root"></div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="section-panel" id="notifications">
+          <div class="placeholder-panel">
+            <div class="ph-icon"><i class="fas fa-bell"></i></div>
+            <h3>Notifications &amp; Emergency Alerts</h3>
+            <p>Your notification list and Emergency Alert button. Enabled in a later task.</p>
+            <span class="ph-soon">Coming Soon</span>
+          </div>
+        </section>
+
+        <!-- CAMPUS MAP -->
+        <section class="section-panel" id="campus-map">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-map-location-dot"></i> Campus Map</div>
+            </div>
+            <p class="dash-muted-intro">
+              Incident count overview by campus location. Full detail enabled in a later task (AF3).
+            </p>
+            <img src="blueprint.svg" alt="School Facility Map" class="facility-map-img" />
+          </div>
+        </section>
+
+        <!-- REPORTS (T-34B) -->
+        <section class="section-panel" id="reports">
+          <div id="reportsRoot" class="attendance-root"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Incident Detail Modal -->
+  <div class="modal-overlay" id="incidentDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="incidentDetailTitle"><i class="fas fa-file-circle-exclamation"></i> Incident Details</h3>
+        <button class="modal-close" id="incidentDetailClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="incidentDetailBody"></div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="incidentDetailCloseFooter" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Action Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle"><i class="fas fa-circle-question"></i> Confirm Action</h3>
+        <button class="modal-close" id="confirmModalClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-modal-message"></p>
+        <div id="confirmModalExtra"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="confirmModalCancel" type="button">Cancel</button>
+        <button class="btn-maroon btn-sm" id="confirmModalOk" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <div class="notif-drawer" id="notifDrawer">
+    <div class="notif-drawer-header">
+      <span><i class="fas fa-bell"></i> Notifications</span>
+      <div class="notif-drawer-actions">
+        <button class="btn-soft btn-sm" id="markAllReadBtn" type="button">Mark all read</button>
+        <button class="modal-close" id="notifDrawerClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="notif-drawer-body" id="notifList">
+      <p class="dash-muted-intro">Loading…</p>
+    </div>
+  </div>
+  <div class="dash-backdrop" id="notifBackdrop"></div>
+
+  <!-- Session Warning Modal -->
+  <div class="modal-overlay" id="sessionWarningModal">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-clock"></i> Session Expiring</h3>
+      </div>
+      <div class="modal-body">
+        <p id="sessionWarningMsg" class="confirm-modal-message">Your session will expire soon due to inactivity.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="sessionLogoutBtn" type="button">Log Out</button>
+        <button class="btn-maroon btn-sm" id="sessionStayBtn" type="button">Stay Signed In</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/dashboard-common.js" defer></script>
+  <script src="/js/campus-locations.js" defer></script>
+  <script src="/js/attachments.js" defer></script>
+  <script src="/js/incident-actions.js" defer></script>
+  <script src="/js/floor-plan-picker.js" defer></script>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/off-campus-map.js" defer></script>
+  <script src="/js/incidents.js" defer></script>
+  <script src="/js/referral-detail.js" defer></script>
+  <script src="/js/referrals.js" defer></script>
+  <script src="/js/attendance.js" defer></script>
+  <script src="/js/attendance-summary.js" defer></script>
+  <script src="/js/dashboard-summary.js" defer></script>
+  <script src="/js/reports.js" defer></script>
+  <script src="/js/dashboard-teacher.js" defer></script>
+</body>
+</html>

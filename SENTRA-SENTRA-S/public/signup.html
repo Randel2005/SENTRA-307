@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — SENTRA</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+</head>
+<body class="auth-page">
+
+  <div class="bg-layer">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+  </div>
+
+  <div class="signup-wrapper">
+
+    <div class="left-panel">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+
+      <div class="brand">
+        <img src="Global Solutions INC..jpg" alt="Global Solutions INC." class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Global Solutions INC.</span>
+          <span class="brand-tagline">SENTRA</span>
+        </div>
+      </div>
+
+      <div class="left-body">
+        <h1>Join the<br /><span>System.</span></h1>
+        <p>Students can create their own account here. Teacher, Guidance, and School Head accounts are created by the System Administrator.</p>
+
+        <div class="info-list">
+          <div class="info-item">
+            <i class="fas fa-circle-check"></i>
+            <span>Student self-registration — pending admin approval</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-circle-check"></i>
+            <span>Secure credentials reviewed by school administrators</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-circle-check"></i>
+            <span>Instant access to your dashboard upon approval</span>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-circle-check"></i>
+            <span>All data protected within the school network</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="left-footer">
+        &copy; 2026 Global Solutions INC. All rights reserved.
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="signup-card">
+
+        <div class="card-header">
+          <div class="signup-icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h2>Student Sign Up</h2>
+          <p>Fill in your details to register as a student</p>
+        </div>
+
+        <form class="signup-form" action="#" method="post">
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="fullname">
+                <i class="fas fa-user"></i> Full Name
+              </label>
+              <div class="input-wrap">
+                <input type="text" id="fullname" name="fullname" placeholder="Juan dela Cruz" />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="idnumber">
+                <i class="fas fa-id-card"></i> ID Number
+              </label>
+              <div class="input-wrap">
+                <input type="text" id="idnumber" name="idnumber" placeholder="e.g. 2024-00001" />
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email">
+              <i class="fas fa-envelope"></i> Email Address
+            </label>
+            <div class="input-wrap">
+              <input type="email" id="email" name="email" placeholder="you@school.edu.ph" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="username">
+              <i class="fas fa-at"></i> Username
+            </label>
+            <div class="input-wrap">
+              <input type="text" id="username" name="username" placeholder="Choose a username" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="input-group">
+              <label for="password">
+                <i class="fas fa-lock"></i> Password
+              </label>
+              <div class="input-wrap">
+                <input type="password" id="password" name="password" placeholder="Min. 8 characters" autocomplete="new-password" />
+              </div>
+            </div>
+            <div class="input-group">
+              <label for="confirm_password">
+                <i class="fas fa-lock"></i> Confirm Password
+              </label>
+              <div class="input-wrap">
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" autocomplete="new-password" />
+              </div>
+            </div>
+          </div>
+
+          <label class="terms-label">
+            <input type="checkbox" name="agree_terms" />
+            <span class="custom-checkbox"></span>
+            I agree to the
+            <a href="#" class="terms-link">Terms &amp; Conditions</a>
+            and
+            <a href="#" class="terms-link">Privacy Policy</a>
+          </label>
+
+          <p id="signup-error" class="error-msg"></p>
+          <p id="signup-success" class="success-msg"></p>
+
+          <button type="submit" class="btn-signup">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+
+        </form>
+
+        <div class="signin-prompt">
+          Already have an account?
+          <a href="login.html" class="signin-link">Sign In</a>
+        </div>
+
+        <div id="socialLoginSection" class="social-login-section u-hidden">
+          <div class="social-divider"><span>or sign up with</span></div>
+          <div class="social-buttons" id="socialButtons"></div>
+          <p class="social-note">Signing up with Google or Facebook creates a pending student account.</p>
+        </div>
+
+        <div class="card-footer-note">
+          <i class="fas fa-circle-info"></i>
+          New accounts require administrator approval before access is granted.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/signup.js" defer></script>
+
+</body>
+</html>

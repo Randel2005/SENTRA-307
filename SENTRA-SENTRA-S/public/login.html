@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SENTRA</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+</head>
+
+<body class="auth-page login-page">
+
+  <div class="bg-layer">
+    <div class="particle p1"></div>
+    <div class="particle p2"></div>
+    <div class="particle p3"></div>
+    <div class="particle p4"></div>
+    <div class="particle p5"></div>
+    <div class="particle p6"></div>
+  </div>
+
+  <div class="login-wrapper">
+
+    <div class="left-panel">
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+
+      <div class="brand">
+        <img src="Global Solutions INC..jpg" alt="Global Solutions INC." class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Global Solutions INC.</span>
+          <span class="brand-tagline">SENTRA</span>
+        </div>
+      </div>
+
+      <div class="left-body">
+        <h1>Welcome<br /><span>Back.</span></h1>
+        <p>Sign in to access your dashboard and manage safety incidents, student support activities, and more.</p>
+
+        <div class="feature-pills">
+          <div class="pill"><i class="fas fa-gauge-high"></i> Dashboard</div>
+          <div class="pill"><i class="fas fa-bell"></i> Emergency Alerts</div>
+          <div class="pill"><i class="fas fa-map-location-dot"></i> Facility Map</div>
+          <div class="pill"><i class="fas fa-file-circle-exclamation"></i> Incident Reports</div>
+          <div class="pill"><i class="fas fa-calendar-check"></i> Attendance</div>
+        </div>
+      </div>
+
+      <div class="left-footer">
+        &copy; 2026 Global Solutions INC. All rights reserved.
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="login-card">
+
+        <div class="card-header">
+          <div class="lock-icon lock-icon-logo">
+            <img src="scc logo.png" alt="St. Cecilia's College – Cebu" class="login-school-logo" />
+          </div>
+          <h2>Sign In</h2>
+          <p>Enter your username and password to sign in</p>
+        </div>
+
+        <form class="login-form" id="loginForm" action="#" method="post" novalidate>
+
+          <div class="input-group">
+            <label for="username">
+              <i class="fas fa-user"></i> Username
+            </label>
+            <div class="input-wrap">
+              <input type="text" id="username" name="username" placeholder="Enter your username"
+                autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="password">
+              <i class="fas fa-lock"></i> Password
+            </label>
+            <div class="input-wrap">
+              <input type="password" id="password" name="password" placeholder="Enter your password"
+                autocomplete="current-password" />
+            </div>
+          </div>
+
+          <div class="form-options">
+            <label class="remember-label">
+              <input type="checkbox" name="remember" />
+              <span class="custom-checkbox"></span>
+              Remember me
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-login">
+            <i class="fas fa-right-to-bracket"></i> Sign In
+          </button>
+
+          <div class="login-error" id="loginError"></div>
+
+        </form>
+
+        <div id="socialLoginSection" class="social-login-section u-hidden">
+          <div class="social-divider"><span>or</span></div>
+          <div class="social-buttons" id="socialButtons"></div>
+        </div>
+
+        <div class="signup-prompt">
+          Don't have an account?
+          <a href="signup.html" class="signup-link">Sign Up</a>
+        </div>
+
+        <div class="card-footer-note">
+          <i class="fas fa-circle-info"></i>
+          Access is restricted to authorized school personnel only.
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/js/api.js" defer></script>
+  <script src="/js/login.js" defer></script>
+
+</body>
+
+</html>

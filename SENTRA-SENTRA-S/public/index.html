@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENTRA</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="Global Solutions INC..jpg" alt="Global Solutions INC. Logo" class="nav-logo-img" />
+        <span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#report">Report Incident</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#terms">Key Terms</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-outline">Log In</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <h1>SENTRA</h1>
+        <p class="hero-sub">
+          A unified platform for tracking safety incidents, monitoring attendance,
+          and coordinating student support services — empowering every member of
+          your school community.
+        </p>
+        <div class="hero-cta">
+          <a href="login.html" class="btn btn-primary btn-lg">Sign In</a>
+          <a href="#report" class="btn btn-ghost btn-lg"><i class="fas fa-file-circle-exclamation"></i> Report Incident</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section report-incident" id="report">
+    <div class="container">
+      <div class="section-label">Public Safety Report</div>
+      <h2 class="section-title">Submit Incident Report</h2>
+      <p class="section-intro">Anyone can report a safety incident here — no account needed. Fields marked with <span class="req-mark">*</span> are required. The school administration reviews every report.</p>
+
+      <div class="report-grid">
+        <div class="report-info">
+          <div class="report-info-item">
+            <i class="fas fa-user-slash"></i>
+            <div>
+              <strong>No Account Needed</strong>
+              <span>You do not have to log in. Your name is optional.</span>
+            </div>
+          </div>
+          <div class="report-info-item">
+            <i class="fas fa-shield-halved"></i>
+            <div>
+              <strong>Reviewed by Administration</strong>
+              <span>Every report is reviewed by the System Administrator and the School Head before any action is taken.</span>
+            </div>
+          </div>
+          <div class="report-info-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Dispatched to Safety Responders</strong>
+              <span>Verified reports are forwarded to designated safety personnel via email.</span>
+            </div>
+          </div>
+          <div class="report-info-item">
+            <i class="fas fa-hashtag"></i>
+            <div>
+              <strong>Reference Number</strong>
+              <span>You will receive a reference number to follow up on your report.</span>
+            </div>
+          </div>
+          <div class="report-disclaimer">
+            <i class="fas fa-triangle-exclamation"></i>
+            This system supports school-level coordination only and does not replace calling emergency services. For immediate danger, call 911 first.
+          </div>
+        </div>
+
+        <div class="report-form-wrap">
+          <div id="prSuccess" class="report-success u-hidden" role="status"></div>
+          <form id="publicReportForm" class="report-form" autocomplete="off" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="prName">Your Name <span class="field-hint">(optional)</span></label>
+                <input id="prName" type="text" class="search-input u-w-full" maxlength="100" placeholder="e.g. Juan dela Cruz" />
+              </div>
+              <div class="field">
+                <label for="prCategory">Category <span class="req-mark">*</span></label>
+                <select id="prCategory" class="filter-select u-w-full" required>
+                  <option value="">Loading…</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="prDate">Date of Incident <span class="req-mark">*</span></label>
+                <input id="prDate" type="date" class="search-input u-w-full" required />
+              </div>
+              <div class="field">
+                <label for="prTime">Time of Incident <span class="req-mark">*</span></label>
+                <input id="prTime" type="time" class="search-input u-w-full" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="prLocType">Location Type <span class="req-mark">*</span></label>
+              <select id="prLocType" class="filter-select u-w-full">
+                <option value="On Campus">On Campus</option>
+                <option value="Off Campus">Off Campus (linked to school)</option>
+              </select>
+            </div>
+            <div class="field" id="prLocationField">
+              <label for="prLocation">Location Description <span class="req-mark">*</span></label>
+              <input id="prLocation" type="text" class="search-input u-w-full" maxlength="255" placeholder="e.g. Corridor near Room 203" required />
+            </div>
+            <!-- Floor plan picker — optional, sets Location Description automatically -->
+            <div class="field" id="prFloorPickField">
+              <label>Pick on Floor Plan <span class="field-hint">(optional — click a room to set location)</span></label>
+              <div id="prFloorPicker"></div>
+            </div>
+            <div class="field" id="prCampusLocField">
+              <label for="prCampusLoc">Campus Location <span class="field-hint">(optional)</span></label>
+              <select id="prCampusLoc" class="filter-select u-w-full">
+                <option value="">— Select location (optional) —</option>
+              </select>
+            </div>
+            <div id="prOffCampusWrap" class="u-hidden">
+              <div class="field">
+                <label for="prPlaceText">Off-Campus Location <span class="req-mark">*</span></label>
+                <p class="field-hint off-campus-map-hint">
+                  <i class="fas fa-map-location-dot"></i>
+                  The <strong class="oc-red-text">red line</strong> marks the school's response area around <strong>St. Cecilia's College – Cebu</strong>: responders cover incidents inside it or near it. Click the map to mark where it happened and the address below fills in by itself.
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=St.%20Cecilia's%20College%20Cebu" target="_blank" rel="noopener noreferrer" id="prGmapsLink" class="off-campus-gmaps-link">
+                    <i class="fas fa-arrow-up-right-from-square"></i> Open in Google Maps
+                  </a>
+                </p>
+                <div class="off-campus-map-wrap">
+                  <div id="prOffCampusMap" class="off-campus-map" role="region" aria-label="Map of the school's response area. Click to mark where the incident happened."></div>
+                </div>
+                <div class="oc-pin-row">
+                  <p id="prPinStatus" class="oc-pin-status" aria-live="polite"></p>
+                  <button type="button" id="prPinClear" class="btn-soft btn-sm u-hidden"><i class="fas fa-xmark"></i> Remove pin</button>
+                </div>
+                <input id="prPlaceText" type="text" class="search-input u-w-full" maxlength="255"
+                  placeholder="Drop a pin on the map, or type e.g. Caballero St, near the BSBA building" />
+                <small id="prPlaceHint" class="field-hint oc-place-hint" aria-live="polite">Drop a pin on the map and the address fills in by itself, or type the address or landmark near St. Cecilia's College.</small>
+              </div>
+              <div class="field">
+                <label for="prSchoolConn">Connection to School <span class="field-hint">(optional)</span></label>
+                <textarea id="prSchoolConn" class="modal-textarea u-w-full" rows="2" maxlength="1000" placeholder="Describe how this incident is connected to the school…"></textarea>
+              </div>
+            </div>
+            <div class="field">
+              <label for="prDescription">Description <span class="req-mark">*</span></label>
+              <textarea id="prDescription" class="modal-textarea u-w-full" rows="4" maxlength="2000" placeholder="Describe what happened in as much detail as possible…" required></textarea>
+            </div>
+            <!-- Involved Parties (free text; no student record lookups without an account) -->
+            <div class="field">
+              <label for="prPartyText">Involved Parties <span class="field-hint">(optional)</span></label>
+              <div class="inc-party-row">
+                <input id="prPartyText" type="text" class="search-input u-flex-1" placeholder="Name or description (e.g. Unknown visitor)…" maxlength="100" />
+                <button type="button" class="btn-soft btn-sm" id="prPartyAddBtn"><i class="fas fa-plus"></i> Add</button>
+              </div>
+              <p id="prPartyError" class="error-msg"></p>
+              <div id="prPartyList"></div>
+            </div>
+            <!-- Attachments (optional) -->
+            <div class="field" id="prFileField">
+              <label>Attachments <span class="field-hint">(optional — max 3 files, 5&nbsp;MB each)</span></label>
+              <div class="file-dropzone" id="prFileDropzone" role="button" tabindex="0" aria-label="Click to add files or drag and drop">
+                <i class="fas fa-cloud-arrow-up"></i>
+                <span>Click to add files or drag &amp; drop</span>
+                <small id="prFileSubtext">JPG, PNG, PDF — max 5&nbsp;MB each. 3 files allowed.</small>
+              </div>
+              <input type="file" id="prFileInput" class="u-hidden" accept=".jpg,.jpeg,.png,.pdf" multiple />
+              <p id="prFileError" class="error-msg" role="alert"></p>
+              <div id="prFilePreview" class="file-preview-list"></div>
+            </div>
+            <p id="prError" class="error-msg" role="alert"></p>
+            <button type="submit" id="prSubmitBtn" class="btn btn-primary btn-block">
+              <i class="fas fa-paper-plane"></i> Submit Report
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-label">About the System</div>
+      <h2 class="section-title">What is SENTRA?</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            <strong>SENTRA</strong>
+            is a project by <strong>Global Solutions INC.</strong> designed to centralize and streamline all activities related to student
+            safety incidents and student support services within a designated school.
+          </p>
+          <p>
+            The system tracks safety incidents, semester attendance, and support services while
+            maintaining clear records of participation by administrators, teachers, counselors,
+            and other school personnel.
+          </p>
+          <p>
+            By providing a digital dashboard and facility mapping, SENTRA enables
+            faster response times and informed decision-making at every level of school management.
+          </p>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <i class="fas fa-user-shield"></i>
+            <h4>System Administrator</h4>
+            <p>Full system access to manage accounts, roles, configuration, incidents, and audit logs.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-school"></i>
+            <h4>School Head</h4>
+            <p>Oversees all incidents, assigns personnel, approves closures, and views all dashboards.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h4>Teacher / Class Adviser</h4>
+            <p>Submits incident reports, records attendance, and submits referrals for assigned students.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-heart-pulse"></i>
+            <h4>Guidance Counselor</h4>
+            <p>Manages student referrals, follow-ups, and reviews incidents for assigned students.</p>
+          </div>
+          <div class="about-card">
+            <i class="fas fa-user-graduate"></i>
+            <h4>Student <em>(optional)</em></h4>
+            <p>Submits safety concerns and views own submission status and reference number only.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-label">Core Functionalities</div>
+      <h2 class="section-title">Built Around the Scope</h2>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">
+            <i class="fas fa-id-card"></i>
+          </div>
+          <h3>Student Information Management</h3>
+          <p>Records and manages essential student information needed for safety monitoring, attendance tracking, and student support services.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-red">
+            <i class="fas fa-file-circle-exclamation"></i>
+          </div>
+          <h3>Safety Incident Reporting &amp; Monitoring</h3>
+          <p>Allows designated personnel to record, update, and monitor safety incidents — capturing details, dates, persons involved, actions taken, and status.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-green">
+            <i class="fas fa-circle-check"></i>
+          </div>
+          <h3>Incident Action &amp; Resolution Tracking</h3>
+          <p>Tracks the progress of actions taken on reported incidents and flags those that still require follow-up to ensure nothing is left unresolved.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-orange">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h3>Semester Attendance Monitoring</h3>
+          <p>Records present, absent, and tardy statuses throughout the semester and generates attendance summaries for school personnel.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">
+            <i class="fas fa-hand-holding-heart"></i>
+          </div>
+          <h3>Student Support Services Management</h3>
+          <p>Records student support activities including academic assistance, guidance referrals, and other school-based services within the project scope.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-teal">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Support Activity Progress Tracking</h3>
+          <p>Monitors the status of student support activities — pending, ongoing, and completed — to ensure timely follow-up and service completion.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section terms" id="terms">
+    <div class="container">
+      <div class="section-label">Definition of Terms</div>
+      <h2 class="section-title">Key Concepts &amp; Terminology</h2>
+      <div class="terms-grid">
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-hashtag"></i></div>
+          <div class="term-body">
+            <h4>Incident Reference Number</h4>
+            <p>Unique system-generated identifier in format <code>INC-YYYY-NNNN</code>, auto-incremented per calendar year.</p>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-lock"></i></div>
+          <div class="term-body">
+            <h4>Role-Based Access Control (RBAC)</h4>
+            <p>Permissions assigned to roles stored in the database, checked on every API request.</p>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-box-archive"></i></div>
+          <div class="term-body">
+            <h4>Soft Delete / Archive</h4>
+            <p>Setting a record's status to Archived to hide it from normal views without permanently deleting it.</p>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-circle-up"></i></div>
+          <div class="term-body">
+            <h4>Escalation</h4>
+            <p>Automated notification to a supervisor when an incident or follow-up stays unresolved past a configured time target.</p>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-share-from-square"></i></div>
+          <div class="term-body">
+            <h4>Referral</h4>
+            <p>A formal request to route a student to a school support service (academic, guidance, or attendance-related).</p>
+          </div>
+        </div>
+
+        <div class="term-card">
+          <div class="term-icon"><i class="fas fa-calendar-days"></i></div>
+          <div class="term-body">
+            <h4>Semester</h4>
+            <p>An academic period — either 1st Semester or 2nd Semester — within a school year (e.g., "2026–2027").</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-school"></i>
+            <div>
+              <strong>School</strong>
+              <span>Designated School Campus</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <span>support@sentra.edu.ph</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <div>
+              <strong>Hotline</strong>
+              <span>(02) 8000-0000</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <div>
+              <strong>Office Hours</strong>
+              <span>Monday – Friday, 7:00 AM – 5:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cname">Full Name</label>
+              <input type="text" id="cname" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label for="cemail">Email Address</label>
+              <input type="email" id="cemail" placeholder="your@email.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="csubject">Subject</label>
+            <input type="text" id="csubject" placeholder="Message subject" />
+          </div>
+          <div class="form-group">
+            <label for="cmessage">Message</label>
+            <textarea id="cmessage" rows="4" placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap">
+            <img src="Global Solutions INC..jpg" alt="Global Solutions INC. Logo" class="footer-logo-img" />
+            <span class="footer-brand-name">Global Solutions INC.</span>
+          </div>
+          <p>SENTRA — dedicated to safer, better-supported school communities.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#report">Report Incident</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#terms">Key Terms</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>System Features</h5>
+          <ul>
+            <li><a href="#features">Student Information</a></li>
+            <li><a href="#features">Incident Reporting</a></li>
+            <li><a href="#features">Resolution Tracking</a></li>
+            <li><a href="#features">Attendance Monitoring</a></li>
+            <li><a href="#features">Support Services</a></li>
+            <li><a href="#features">Progress Tracking</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>User Roles</h5>
+          <ul>
+            <li>System Administrator</li>
+            <li>School Head</li>
+            <li>Teacher / Class Adviser</li>
+            <li>Guidance Counselor</li>
+            <li>Student <em>(optional)</em></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Global Solutions INC. — SENTRA. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/campus-locations.js" defer></script>
+  <script src="/js/floor-plan-picker.js" defer></script>
+  <script src="/vendor/leaflet/leaflet.js" defer></script>
+  <script src="/js/off-campus-map.js" defer></script>
+  <script src="/js/public-report.js" defer></script>
+</body>
+</html>

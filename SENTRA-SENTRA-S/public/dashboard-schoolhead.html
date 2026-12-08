@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Head Dashboard — SENTRA</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="responsive.css" />
+  <link rel="stylesheet" href="/vendor/fontawesome/css/all.min.css" />
+</head>
+<body class="dash-page">
+  <div class="dash-layout">
+
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-brand">
+        <img src="Global Solutions INC..jpg" alt="Global Solutions INC." />
+        <div class="dash-brand-text">
+          <span class="dash-brand-name">Global Solutions INC.</span>
+          <span class="dash-brand-tag">SENTRA</span>
+        </div>
+      </div>
+      <nav class="dash-nav" id="dashNav">
+        <!-- Built dynamically by initDashboard() -->
+      </nav>
+      <div class="dash-sidebar-footer">
+        <a href="login.html" class="dash-logout" id="logoutBtn">
+          <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+      </div>
+    </aside>
+    <div class="dash-backdrop" id="dashBackdrop"></div>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <button class="dash-menu-toggle" id="menuToggle" type="button">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="dash-page-title" id="pageTitle">
+          Overview <small>School Head Dashboard</small>
+        </div>
+        <div class="dash-topbar-actions">
+          <button class="dash-bell" id="notifBell" title="Notifications" type="button">
+            <i class="fas fa-bell"></i>
+            <span class="notif-badge u-hidden" id="notifBadge"></span>
+          </button>
+        </div>
+        <div class="dash-user">
+          <div class="dash-user-info">
+            <span class="dash-user-name">School Head</span>
+            <span class="dash-user-role">School Head</span>
+          </div>
+          <div class="dash-avatar">SH</div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+
+        <!-- OVERVIEW -->
+        <section class="section-panel active" id="overview">
+          <div class="dash-welcome">
+            <h2>School Head Dashboard</h2>
+            <p>Monitor incidents, referrals, attendance, and personnel activity across the school.</p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-card-ico red"><i class="fas fa-triangle-exclamation"></i></div>
+              <div class="stat-card-body"><small>Open Incidents</small><strong id="statIncidents">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico orange"><i class="fas fa-hand-holding-heart"></i></div>
+              <div class="stat-card-body"><small>Pending Referrals</small><strong id="statReferrals">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico green"><i class="fas fa-calendar-check"></i></div>
+              <div class="stat-card-body"><small>Attendance Rate</small><strong id="statAttendance">—</strong></div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-ico maroon"><i class="fas fa-user-clock"></i></div>
+              <div class="stat-card-body"><small>Pending Accounts</small><strong id="statAccounts">—</strong></div>
+            </div>
+          </div>
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-circle-info"></i> Dashboard Status</div>
+            </div>
+            <p class="dash-muted-intro">
+              Sections for Incidents, Referrals, Attendance, Reports, and Campus Map will be
+              enabled in upcoming tasks. Use the sidebar to navigate to available sections.
+            </p>
+          </div>
+        </section>
+
+        <!-- INCIDENTS -->
+        <section class="section-panel" id="incidents">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-file-circle-exclamation"></i> Safety Incident Reporting &amp; Monitoring</div>
+              <div class="panel-card-actions">
+                <select id="incidentFilterStatusNew" class="filter-select">
+                  <option value="">All Statuses</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="For Follow-Up">For Follow-Up</option>
+                  <option value="Resolved">Resolved</option>
+                  <option value="Closed">Closed</option>
+                </select>
+                <select id="incidentFilterCategory" class="filter-select">
+                  <option value="">All Categories</option>
+                </select>
+                <input type="date" id="incidentFilterFrom" class="filter-select" title="From date" />
+                <input type="date" id="incidentFilterTo"   class="filter-select" title="To date" />
+              </div>
+            </div>
+            <p class="dash-muted-intro">Monitor all safety incidents. Use the filter bar to narrow results by status, category, or date range.</p>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Incident</th><th>Reporter</th><th>Date</th><th>Severity</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="incidentListBody">
+                  <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-meta" id="incidentListMeta"></div>
+          </div>
+        </section>
+
+        <!-- RESPONSE TRACKING -->
+        <section class="section-panel" id="response">
+          <div class="placeholder-panel">
+            <div class="ph-icon"><i class="fas fa-clipboard-list"></i></div>
+            <h3>Response Tracking</h3>
+            <p>View incident timelines, update statuses, and add response actions. Enabled in T-24B.</p>
+            <span class="ph-soon">Coming Soon</span>
+          </div>
+        </section>
+
+        <!-- REFERRALS -->
+        <section class="section-panel" id="referrals">
+          <div id="referralsRoot" class="referrals-root"></div>
+        </section>
+
+        <!-- ATTENDANCE -->
+        <section class="section-panel" id="attendance">
+          <div id="attendanceRoot" class="attendance-root"></div>
+          <div id="attendanceSummaryRoot" class="attendance-root"></div>
+        </section>
+
+        <!-- STUDENTS -->
+        <section class="section-panel" id="students">
+          <div class="placeholder-panel">
+            <div class="ph-icon"><i class="fas fa-id-card"></i></div>
+            <h3>Student Records</h3>
+            <p>Search and view all student profiles. Enabled in T-15B.</p>
+            <span class="ph-soon">Coming Soon</span>
+          </div>
+        </section>
+
+        <!-- REPORTS (T-34B) -->
+        <section class="section-panel" id="reports">
+          <div id="reportsRoot" class="attendance-root"></div>
+        </section>
+
+        <!-- PARTICIPATION -->
+        <section class="section-panel" id="participation">
+          <div class="placeholder-panel">
+            <div class="ph-icon"><i class="fas fa-chart-pie"></i></div>
+            <h3>Personnel Participation History</h3>
+            <p>View per-staff activity history with date filter. Enabled in T-14.</p>
+            <span class="ph-soon">Coming Soon</span>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="section-panel" id="notifications">
+          <div class="placeholder-panel">
+            <div class="ph-icon"><i class="fas fa-bell"></i></div>
+            <h3>Notifications &amp; Emergency Alerts</h3>
+            <p>Full notification list and Emergency Alert button. Enabled in a later task.</p>
+            <span class="ph-soon">Coming Soon</span>
+          </div>
+        </section>
+
+        <!-- TREND ANALYSIS -->
+        <section class="section-panel" id="trends">
+          <div id="trendsRootSH"></div>
+        </section>
+
+        <!-- CAMPUS MAP / LIVE INCIDENT BOARD (School Head) -->
+        <section class="section-panel" id="campus-map">
+          <div class="panel-card" style="margin-bottom:0;">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-map-location-dot"></i> Live Incident Board</div>
+            </div>
+            <p class="dash-muted-intro">Floor plan showing active incident locations. Refreshes every 30 seconds.</p>
+          </div>
+          <div id="floorBoardRootSH"></div>
+        </section>
+
+        <!-- AUDIT LOG -->
+        <section class="section-panel" id="audit-log">
+          <div class="panel-card">
+            <div class="panel-card-header">
+              <div class="panel-card-title"><i class="fas fa-scroll"></i> Audit Log</div>
+            </div>
+            <p class="dash-muted-intro">System activity log. Account management and permission changes are not shown for this role.</p>
+            <div id="auditLogPanel"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Incident Detail Modal -->
+  <div class="modal-overlay" id="incidentDetailModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 id="incidentDetailTitle"><i class="fas fa-file-circle-exclamation"></i> Incident Details</h3>
+        <button class="modal-close" id="incidentDetailClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="incidentDetailBody"></div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="incidentDetailCloseFooter" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Action Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle"><i class="fas fa-circle-question"></i> Confirm Action</h3>
+        <button class="modal-close" id="confirmModalClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" class="confirm-modal-message"></p>
+        <div id="confirmModalExtra"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="confirmModalCancel" type="button">Cancel</button>
+        <button class="btn-maroon btn-sm" id="confirmModalOk" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Drawer -->
+  <div class="notif-drawer" id="notifDrawer">
+    <div class="notif-drawer-header">
+      <span><i class="fas fa-bell"></i> Notifications</span>
+      <div class="notif-drawer-actions">
+        <button class="btn-soft btn-sm" id="markAllReadBtn" type="button">Mark all read</button>
+        <button class="modal-close" id="notifDrawerClose" type="button"><i class="fas fa-xmark"></i></button>
+      </div>
+    </div>
+    <div class="notif-drawer-body" id="notifList">
+      <p class="dash-muted-intro">Loading…</p>
+    </div>
+  </div>
+  <div class="dash-backdrop" id="notifBackdrop"></div>
+
+  <!-- Session Warning Modal -->
+  <div class="modal-overlay" id="sessionWarningModal">
+    <div class="modal confirm-modal">
+      <div class="modal-header">
+        <h3><i class="fas fa-clock"></i> Session Expiring</h3>
+      </div>
+      <div class="modal-body">
+        <p id="sessionWarningMsg" class="confirm-modal-message">Your session will expire soon due to inactivity.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-soft btn-sm" id="sessionLogoutBtn" type="button">Log Out</button>
+        <button class="btn-maroon btn-sm" id="sessionStayBtn" type="button">Stay Signed In</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/chartjs/chart.umd.min.js" defer></script>
+  <script src="/js/api.js" defer></script>
+  <script src="/js/dashboard-common.js" defer></script>
+  <script src="/js/campus-locations.js" defer></script>
+  <script src="/js/attachments.js" defer></script>
+  <script src="/js/incident-actions.js" defer></script>
+  <script src="/js/floor-plan-picker.js" defer></script>
+  <script src="/js/floor-board.js" defer></script>
+  <script src="/js/incidents.js" defer></script>
+  <script src="/js/referral-detail.js" defer></script>
+  <script src="/js/referrals.js" defer></script>
+  <script src="/js/attendance.js" defer></script>
+  <script src="/js/attendance-summary.js" defer></script>
+  <script src="/js/dashboard-summary.js" defer></script>
+  <script src="/js/reports.js" defer></script>
+  <script src="/js/trends.js" defer></script>
+  <script src="/js/dashboard-schoolhead.js" defer></script>
+  <script src="/js/audit-log.js" defer></script>
+</body>
+</html>
